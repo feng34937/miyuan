@@ -18,29 +18,19 @@ button{font-family:inherit}
 [hidden]{display:none!important}
 i.las,i.lar,i.fa-solid,i.fa-brands{display:inline-block;line-height:1;vertical-align:middle}
 
-/* ========== Ripple 增强 ========== */
+/* Ripple */
 .ripple-host{position:relative;overflow:hidden;isolation:isolate;-webkit-tap-highlight-color:transparent}
 .ripple-host > *:not(.ripple){position:relative;z-index:1}
 .ripple{position:absolute;border-radius:50%;background:rgba(60,64,67,.38);pointer-events:none;z-index:0;transform:scale(0);animation:rippleAnim .6s var(--g-ease) forwards}
 html.dark .ripple{background:rgba(255,255,255,.38)}
-/* 蓝色/深色背景按钮使用白色波纹 */
 .legal-btn.primary > .ripple,
 .setting-btn.on > .ripple,
 .card-btn.active > .ripple,
 .calc-key.eq > .ripple,
 .wx-city-box button > .ripple{background:rgba(255,255,255,.55)}
-/* 图标/圆形小按钮 */
-.legal-close > .ripple,
-.go-btn > .ripple,
-.clr-btn > .ripple,
-.theme-toggle > .ripple{background:rgba(60,64,67,.32)}
-html.dark .legal-close > .ripple,
-html.dark .go-btn > .ripple,
-html.dark .clr-btn > .ripple,
-html.dark .theme-toggle > .ripple{background:rgba(255,255,255,.32)}
 @keyframes rippleAnim{0%{transform:scale(0);opacity:.75}100%{transform:scale(1);opacity:0}}
 
-/* ========== 其余样式保持 ========== */
+/* Progress */
 .progress-bar{position:fixed;top:0;left:0;right:0;height:3px;z-index:9999;display:none;overflow:hidden;pointer-events:none;background:transparent}
 .progress-bar.active{display:block}
 .progress-bar::before{content:'';position:absolute;top:0;height:100%;background:#4285F4;border-radius:0 3px 3px 0;box-shadow:0 0 8px rgba(66,133,244,.6);animation:progressIndeterminate 1.8s var(--g-ease) infinite}
@@ -667,7 +657,6 @@ function withTimeout(p,ms,fb){let timer;const to=new Promise(r=>{timer=setTimeou
 function normalizeUrl(u){if(!u) return '';try{const x=new URL(u);return (x.hostname+x.pathname+x.search).toLowerCase().replace(/^www\./,'').replace(/\/$/,'');}catch(e){return String(u).toLowerCase();}}
 function chineseRatio(s){if(!s) return 0;const m=String(s).match(/[\u4e00-\u9fa5]/g);const zh=m?m.length:0;const v=String(s).replace(/\s/g,'').length;return v?zh/v:0;}
 
-/* ========== Ripple：扩大选择器范围 ========== */
 const RIPPLE_SELECTOR='.home-btn,.go-btn,.clr-btn,.icon-btn,.round-btn,.card-btn,.page-btn,.app-item,.qchip,.sug,.legal-btn,.legal-close,.setting-btn,.theme-toggle,.header-link,.r-tab,.g-more-links a,.related-item,.g-card-link,.g-official-link,.r-logo,.comra-icon-btn,.r-lang,.r-theme';
 function markRipple(root){
   const scope=root||document;
@@ -700,6 +689,7 @@ document.addEventListener('pointerdown',function(e){
 const TRANSLATE_LANGS=[{code:'auto',zh:'自动检测',en:'Auto-detect'},{code:'zh-CN',zh:'中文（简体）',en:'Chinese (Simplified)'},{code:'zh-TW',zh:'中文（繁体）',en:'Chinese (Traditional)'},{code:'en-GB',zh:'英语',en:'English'},{code:'ja-JP',zh:'日语',en:'Japanese'},{code:'ko-KR',zh:'韩语',en:'Korean'},{code:'fr-FR',zh:'法语',en:'French'},{code:'de-DE',zh:'德语',en:'German'},{code:'es-ES',zh:'西班牙语',en:'Spanish'},{code:'ru-RU',zh:'俄语',en:'Russian'},{code:'ar-SA',zh:'阿拉伯语',en:'Arabic'},{code:'pt-PT',zh:'葡萄牙语',en:'Portuguese'},{code:'it-IT',zh:'意大利语',en:'Italian'},{code:'hi-IN',zh:'印地语',en:'Hindi'},{code:'th-TH',zh:'泰语',en:'Thai'},{code:'vi-VN',zh:'越南语',en:'Vietnamese'},{code:'id-ID',zh:'印尼语',en:'Indonesian'},{code:'tr-TR',zh:'土耳其语',en:'Turkish'},{code:'nl-NL',zh:'荷兰语',en:'Dutch'},{code:'pl-PL',zh:'波兰语',en:'Polish'}];
 function buildLangSelect(selected){const s=document.createElement('select');TRANSLATE_LANGS.forEach(l=>{const o=document.createElement('option');o.value=l.code;o.textContent=LANG==='zh'?l.zh:l.en;if(l.code===selected) o.selected=true;s.appendChild(o);});return s;}
 
+/* ===== 预置官网：含全部米遇安生态站点 ===== */
 const SITE_DATA=`
 Google|谷歌,google搜索|https://www.google.com|全球最大的搜索引擎|搜索引擎
 百度|baidu,百度搜索,度娘|https://www.baidu.com|全球最大的中文搜索引擎|搜索引擎
@@ -762,6 +752,31 @@ Claude|claude|https://claude.ai|Anthropic 开发的 AI 对话助手|AI大模型
 DeepSeek|deepseek|https://chat.deepseek.com|深度求索开发的 AI 对话助手|AI大模型
 豆包|doubao|https://www.doubao.com|字节跳动开发的 AI 对话助手|AI大模型
 Kimi|kimi|https://kimi.moonshot.cn|月之暗面开发的 AI 对话助手|AI大模型
+米遇安|miyuan,米遇安官网,miyuan官网|https://feng34937.github.io/miyuan/homepage|米遇安官方网站——由学生组成的非营利性创新团队，定位「创新与教育」|米遇安生态
+联合日报|ass_daily,米遇安联合日报,日报|https://feng34937.github.io/miyuan/ass_daily|联合日报——时事新闻与洞察世界|米遇安生态
+米遇安计算器|miyuan计算器,计算器,计算器工具|https://feng34937.github.io/miyuan/tools/calculator|米遇安计算器——便捷计算，快速完成数学运算|工具分区
+米遇安天气|miyuan天气,天气,天气工具|https://feng34937.github.io/miyuan/tools/weather|米遇安天气——实时天气信息，出行前查看很方便|工具分区
+米遇安时钟|miyuan时钟,时钟,时钟工具|https://feng34937.github.io/miyuan/tools/clock|米遇安时钟——精准时间与世界时钟|工具分区
+米遇安日历|miyuan日历,日历,日历工具|https://feng34937.github.io/miyuan/tools/calendar|米遇安日历——日期管理与日程提醒|工具分区
+LinguaFlow|linguaflow,灵光翻译,米遇安翻译,翻译工具|https://feng34937.github.io/miyuan/tools/linguaflow|LinguaFlow——智能翻译工具，打破语言壁垒|工具分区
+HTML编辑器|html编辑器,米遇安HTML编辑器|https://feng34937.github.io/miyuan/tools/html_editor|HTML 编辑器——在线编写与实时预览 HTML 代码|工具分区
+Markdown编辑器|markdown编辑器,md编辑器,米遇安Markdown|https://feng34937.github.io/miyuan/tools/markdown_editor|Markdown 编辑器——轻量级 Markdown 写作与实时预览|工具分区
+LaTeX编辑器|latex编辑器,公式编辑器,米遇安LaTeX|https://feng34937.github.io/miyuan/tools/latex_editor|LaTeX 编辑器——在线编写与预览 LaTeX 数学公式|工具分区
+米遇安索引|miyuan索引,索引页,索引|https://feng34937.github.io/miyuan/tools/index|米遇安索引——便捷访问米遇安所有工具与服务|工具分区
+康荣工具|康荣搜索工具,comra工具,米遇安康荣|https://feng34937.github.io/miyuan/tools/comra|康荣——米遇安聚合搜索引擎|工具分区
+米球|mi_ball,miball,米球工具,米遇安米球|https://feng34937.github.io/miyuan/tools/mi_ball|米球——米遇安的 AI 小助手形象|工具分区
+现代战争推演2|战推2,war sim 2,米遇安战推2|https://feng34937.github.io/miyuan/games/modern_warfare/2|现代战争推演2——支持在线试玩，战场升级|娱乐分区
+现代战争推演4|战推4,war sim 4,米遇安战推4|https://feng34937.github.io/miyuan/games/modern_warfare/4|现代战争推演4——最新续作，战术革新|娱乐分区
+米遇安五子棋|五子棋,gomoku|https://feng34937.github.io/miyuan/games/chess/gomoku|五子棋——在线对弈，休闲益智|娱乐分区
+米遇安象棋|象棋,chinese chess|https://feng34937.github.io/miyuan/games/chess/chinese|象棋——在线对弈，传承国粹|娱乐分区
+米遇安围棋|围棋|https://feng34937.github.io/miyuan/games/chess/go|围棋——在线对弈，黑白纵横|娱乐分区
+米遇安国际象棋|国际象棋,chess,usual chess|https://feng34937.github.io/miyuan/games/chess/usual|国际象棋——在线对弈|娱乐分区
+米遇安陆战棋|陆战棋,battleship|https://feng34937.github.io/miyuan/games/chess/battleship_game|陆战棋——在线对弈，排兵布阵|娱乐分区
+学海|xuehai,学海肉鸽,肉鸽游戏|https://feng34937.github.io/miyuan/games/xuehai|学海——米遇安的肉鸽类游戏，学海无涯、随机冒险|娱乐分区
+米遇安课堂|课堂,lesson|https://feng34937.github.io/miyuan/education/lesson|米遇安课堂——以知识为舟，以思考为桨|教育分区
+米遇安文化|文化,culture|https://feng34937.github.io/miyuan/education/culture|米遇安文化——深入文化内涵，探究文明本质|教育分区
+米遇安图书|图书,books|https://feng34937.github.io/miyuan/others/books|米遇安图书——探索知识，阅读世界|其他分区
+米遇安硕普|硕普,super|https://feng34937.github.io/miyuan/others/super|米遇安硕普——实用小部件集合|其他分区
 `;
 const OFFICIAL_SITES=SITE_DATA.trim().split('\n').filter(l=>l.trim()&&l.indexOf('|')>-1).map(l=>{const p=l.split('|');if(p.length<3) return null;const name=p[0].trim();const alias=p[1]?(p[1].split(',').map(a=>norm(a)).filter(Boolean)):[];const names=[norm(name),...alias].filter(Boolean);return {name,names,url:p[2].trim(),desc:p[3]?p[3].trim():'',cat:p[4]?p[4].trim():''};}).filter(Boolean);
 function matchOfficial(query){const q=norm(query);if(!q) return null;let best=null,bestScore=0;for(const site of OFFICIAL_SITES){if(!site||!site.name||!site.url) continue;for(const n of site.names){if(!n) continue;let s=0;if(n===q) s=1000;else if(n.length>=2&&q.length>=2){if(q.indexOf(n)!==-1){if(q.length<=n.length*3+2) s=600+n.length*10;}else if(n.indexOf(q)!==-1){if(q.length>=n.length*0.6) s=500+q.length*10;}}if(s>bestScore){bestScore=s;best=site;}}}return bestScore>=500?{site:best,score:bestScore}:null;}
@@ -1434,7 +1449,6 @@ function setupInput(input,wrap,suggestEl){
   input.addEventListener('blur',()=>setTimeout(()=>hideSuggest(suggestEl),130));
 }
 
-/* ========== 应用面板：按钮下方定位 + 水波纹 ========== */
 function openApps(ev){
   if(ev) ev.stopPropagation();
   const btn=(ev&&ev.currentTarget)||document.getElementById('appsBtnHome')||document.getElementById('appsBtnResults');
@@ -1465,7 +1479,6 @@ document.addEventListener('click',e=>{
   closeApps();
 });
 
-/* ========== 弹窗 + 水波纹（关键修复） ========== */
 function openLegal(type){
   const titleEl=$('legalTitle');const bodyEl=$('legalBody');const footEl=$('legalFoot');
   if(type==='privacy'){
@@ -1619,7 +1632,7 @@ function openLegal(type){
       </div>
       <div class="setting-group-title">${LANG==='zh'?'关于':'About'}</div>
       <div class="setting-row">
-        <div class="setting-label"><span>${LANG==='zh'?'版本':'Version'}</span><small>ComRa v3.7 · 2026</small></div>
+        <div class="setting-label"><span>${LANG==='zh'?'版本':'Version'}</span><small>ComRa v3.8 · 2026</small></div>
       </div>
       <div class="setting-row">
         <div class="setting-label"><span>${LANG==='zh'?'快捷键':'Shortcuts'}</span><small>${LANG==='zh'?'/ 聚焦搜索 · Esc 关闭弹窗':'/ focus search · Esc close modal'}</small></div>
@@ -1627,6 +1640,9 @@ function openLegal(type){
       <div class="setting-row">
         <div class="setting-label"><span>${LANG==='zh'?'节日 Doodle':'Holiday Doodle'}</span><small>${LANG==='zh'?'公历、农历节日与二十四节气当天或前后自动点亮，共 55 个':'55 solar/lunar holidays and solar terms auto-shown on/near date'}</small></div>
         <div class="setting-actions"><span class="setting-btn" style="cursor:default;color:var(--muted);border-color:var(--line-soft);">${LANG==='zh'?'实时计算':'Live'}</span></div>
+      </div>
+      <div class="setting-row">
+        <div class="setting-label"><span>${LANG==='zh'?'预置官网':'Preset Sites'}</span><small>${LANG==='zh'?'含全部米遇安生态站点共 27 个，输入名称即可直达':'27 preset sites incl. all Miyuan ecosystem'}</small></div>
       </div>
     `;
     footEl.innerHTML='<button class="legal-btn primary" type="button" onclick="closeLegalBtn()">'+(LANG==='zh'?'完成':'Done')+'</button>';
@@ -1639,7 +1655,7 @@ function openLegal(type){
       bodyEl.querySelector('[data-action="clear-history"]')?.addEventListener('click',()=>{try{localStorage.removeItem(HISTORY_KEY);}catch(e){}openLegal('settings');});
       bodyEl.querySelector('[data-action="export"]')?.addEventListener('click',()=>{
         try{
-          const data={version:'3.7',exportedAt:new Date().toISOString(),settings,history:loadHistory()};
+          const data={version:'3.8',exportedAt:new Date().toISOString(),settings,history:loadHistory()};
           const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
           const url=URL.createObjectURL(blob);const a=document.createElement('a');
           a.href=url;a.download='comra-data-'+Date.now()+'.json';
@@ -1657,8 +1673,6 @@ function openLegal(type){
     },0);
   }
   $('legalBackdrop').classList.add('on');document.body.style.overflow='hidden';
-
-  /* 关键修复：整个弹窗（含头/身/脚）都标记水波纹 */
   markRipple($('legalBackdrop'));
 }
 function closeLegalBtn(){$('legalBackdrop').classList.remove('on');document.body.style.overflow='';}
