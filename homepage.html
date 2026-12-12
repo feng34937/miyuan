@@ -145,6 +145,11 @@
             background-color: #121212;
         }
 
+        /* 锚点定位时避让固定导航栏 */
+        section[id] {
+            scroll-margin-top: 84px;
+        }
+
         /* ===== 移动端侧边栏 ===== */
         .mobile-menu-overlay {
             position: fixed;
@@ -354,8 +359,8 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(0, 120, 215, 0.25) 0%, rgba(0, 120,
-                        215, 0.08) 40%, transparent 75%);
+            background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(0, 120, 215, 0.25) 0%, rgba(0,
+                        120, 215, 0.08) 40%, transparent 75%);
             opacity: 0;
             transition: opacity 0.5s cubic-bezier(0.2, 0.9, 0.4, 1);
             pointer-events: none;
@@ -1739,219 +1744,6 @@
             width: 2px;
             height: 2px;
         }
-
-        /* ============================================================
-           悬浮米球（新版，米球页面同款）
-           ============================================================ */
-        .mi-ball-float {
-            position: fixed;
-            bottom: 26px;
-            right: 26px;
-            z-index: 90000;
-            display: block;
-            text-decoration: none;
-            cursor: pointer;
-            -webkit-tap-highlight-color: transparent;
-            transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.2);
-            border-radius: 50% !important;
-        }
-        .mi-ball-float:hover {
-            transform: scale(1.06);
-        }
-        .mi-ball-float:active {
-            transform: scale(0.96);
-        }
-
-        .mi-ball {
-            position: relative;
-            width: 1em;
-            height: 1em;
-            font-size: 56px;
-            border-radius: 50% !important;
-            flex-shrink: 0;
-            background: radial-gradient(circle at 32% 28%, #a9ddff, #0078D7 55%, #005a9e 100%);
-            box-shadow: 0 6px 18px -8px rgba(0, 120, 215, .65),
-                inset 0 -.08em .18em rgba(0, 0, 0, .18),
-                inset 0 .08em .16em rgba(255, 255, 255, .35);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            animation: miFloat 4.5s ease-in-out infinite;
-        }
-        .dark .mi-ball {
-            background: radial-gradient(circle at 32% 28%, #cdeeff, #5aa9e6 55%, #3a7ca5 100%);
-        }
-        @keyframes miFloat {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-5%); }
-        }
-
-        .mi-face {
-            position: relative;
-            width: .5em;
-            height: .36em;
-        }
-        .mi-eye {
-            position: absolute;
-            top: .055em;
-            width: .083em;
-            height: .125em;
-            background: #0b2b45;
-            border-radius: 99px !important;
-            transition: height .14s ease, width .14s ease, transform .2s ease, background .2s ease, border .2s ease, border-radius .2s ease, opacity .2s ease, top .2s ease;
-        }
-        .mi-eye-l { left: .06em; }
-        .mi-eye-r { right: .06em; }
-        .mi-mouth {
-            position: absolute;
-            left: 50%;
-            bottom: .02em;
-            transform: translateX(-50%);
-            width: .17em;
-            height: .07em;
-            border-bottom: .028em solid #0b2b45;
-            border-radius: 0 0 99px 99px !important;
-            transition: all .2s ease;
-        }
-        .mi-brow {
-            position: absolute;
-            top: .005em;
-            width: .1em;
-            height: .022em;
-            background: #0b2b45;
-            border-radius: 99px !important;
-            opacity: 0;
-            transition: all .2s ease;
-            transform-origin: center;
-        }
-        .mi-brow-l { left: .045em; }
-        .mi-brow-r { right: .045em; }
-        .mi-blush {
-            position: absolute;
-            top: .16em;
-            width: .11em;
-            height: .055em;
-            border-radius: 50% !important;
-            background: rgba(255, 110, 140, .55);
-            opacity: 0;
-            transition: opacity .2s ease;
-        }
-        .mi-blush-l { left: -.01em; }
-        .mi-blush-r { right: -.01em; }
-        .mi-tear {
-            position: absolute;
-            top: .17em;
-            left: .055em;
-            width: .05em;
-            height: .075em;
-            background: #7cc4ff;
-            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40% !important;
-            opacity: 0;
-            transition: opacity .2s ease;
-        }
-        .mi-shades {
-            position: absolute;
-            left: -.015em;
-            right: -.015em;
-            top: .045em;
-            height: .1em;
-            background: #0b2b45;
-            border-radius: 3px !important;
-            opacity: 0;
-            transition: opacity .2s ease;
-        }
-
-        /* 表情 */
-        .mi-ball.exp-happy .mi-eye { background: transparent; border-top: .03em solid #0b2b45; border-radius: 99px 99px 0 0 !important; height: .07em; }
-        .mi-ball.exp-happy .mi-mouth { width: .22em; height: .11em; border: .028em solid #0b2b45; border-top: none; border-radius: 0 0 99px 99px !important; }
-        .mi-ball.exp-laugh .mi-eye { background: transparent; border-top: .03em solid #0b2b45; border-radius: 99px 99px 0 0 !important; height: .075em; }
-        .mi-ball.exp-laugh .mi-mouth { width: .24em; height: .13em; border: .028em solid #0b2b45; border-top: none; border-radius: 0 0 99px 99px !important; background: #7a2233; }
-        .mi-ball.exp-laugh .mi-blush { opacity: 1; }
-        .mi-ball.exp-surprised .mi-eye { width: .1em; height: .145em; }
-        .mi-ball.exp-surprised .mi-mouth { width: .09em; height: .09em; border: .028em solid #0b2b45; border-radius: 99px !important; }
-        .mi-ball.exp-wink .mi-eye-l { height: .022em; }
-        .mi-ball.exp-wink .mi-mouth { width: .13em; height: .06em; transform: translateX(-50%) rotate(-10deg); }
-        .mi-ball.exp-sleepy .mi-eye { height: .032em; }
-        .mi-ball.exp-sleepy .mi-mouth { width: .07em; height: .04em; border-bottom: .022em solid #0b2b45; }
-        .mi-ball.exp-sly .mi-eye-l { transform: translateX(.022em); }
-        .mi-ball.exp-sly .mi-eye-r { transform: translateX(-.022em); }
-        .mi-ball.exp-sly .mi-mouth { width: .12em; height: .06em; transform: translateX(-50%) rotate(9deg); }
-        .mi-ball.exp-sad .mi-brow { opacity: 1; }
-        .mi-ball.exp-sad .mi-brow-l { transform: rotate(18deg); }
-        .mi-ball.exp-sad .mi-brow-r { transform: rotate(-18deg); }
-        .mi-ball.exp-sad .mi-mouth { width: .12em; height: .055em; border-top: .026em solid #0b2b45; border-bottom: none; border-radius: 99px 99px 0 0 !important; }
-        .mi-ball.exp-angry .mi-brow { opacity: 1; background: #c0392b; }
-        .mi-ball.exp-angry .mi-brow-l { transform: rotate(-22deg); }
-        .mi-ball.exp-angry .mi-brow-r { transform: rotate(22deg); }
-        .mi-ball.exp-angry .mi-eye { height: .1em; background: #7a1d1d; }
-        .mi-ball.exp-angry .mi-mouth { width: .12em; height: .05em; border-bottom: .03em solid #7a1d1d; }
-        .mi-ball.exp-love .mi-eye { width: .075em; height: .075em; background: #e8486f; border-radius: 0 !important; transform: rotate(45deg); }
-        .mi-ball.exp-love .mi-eye::before, .mi-ball.exp-love .mi-eye::after { content: ''; position: absolute; width: .075em; height: .075em; border-radius: 50% !important; background: #e8486f; }
-        .mi-ball.exp-love .mi-eye::before { left: -.038em; top: 0; }
-        .mi-ball.exp-love .mi-eye::after { left: 0; top: -.038em; }
-        .mi-ball.exp-love .mi-mouth { width: .1em; height: .09em; border: .026em solid #e8486f; border-top: none; border-radius: 0 0 99px 99px !important; }
-        .mi-ball.exp-love .mi-blush { opacity: 1; }
-        .mi-ball.exp-cool .mi-shades { opacity: 1; }
-        .mi-ball.exp-cool .mi-eye { opacity: 0; }
-        .mi-ball.exp-cool .mi-mouth { width: .15em; height: .06em; transform: translateX(-50%) rotate(-6deg); }
-        .mi-ball.exp-confused .mi-eye-l { width: .09em; height: .13em; }
-        .mi-ball.exp-confused .mi-eye-r { width: .068em; height: .09em; }
-        .mi-ball.exp-confused .mi-brow { opacity: 1; }
-        .mi-ball.exp-confused .mi-brow-l { transform: rotate(-14deg); }
-        .mi-ball.exp-confused .mi-mouth { width: .13em; height: .05em; transform: translateX(-50%) rotate(-8deg); }
-        .mi-ball.exp-shy .mi-eye { height: .05em; }
-        .mi-ball.exp-shy .mi-mouth { width: .08em; height: .055em; border: .024em solid #0b2b45; border-radius: 99px !important; }
-        .mi-ball.exp-shy .mi-blush { opacity: 1; background: rgba(255, 110, 140, .7); }
-        .mi-ball.exp-thinking .mi-eye { top: .025em; }
-        .mi-ball.exp-thinking .mi-eye-r { height: .1em; }
-        .mi-ball.exp-thinking .mi-mouth { width: .06em; height: .06em; border: .026em solid #0b2b45; border-radius: 99px !important; transform: translateX(60%); }
-        .mi-ball.exp-cry .mi-eye { height: .03em; }
-        .mi-ball.exp-cry .mi-mouth { width: .12em; height: .055em; border-top: .026em solid #0b2b45; border-bottom: none; border-radius: 99px 99px 0 0 !important; }
-        .mi-ball.exp-cry .mi-tear { opacity: 1; }
-        .mi-ball.exp-dizzy .mi-eye { background: transparent; width: .08em; height: .08em; border-radius: 0 !important; }
-        .mi-ball.exp-dizzy .mi-eye::before, .mi-ball.exp-dizzy .mi-eye::after { content: ''; position: absolute; left: 0; top: 50%; width: 100%; height: .022em; background: #0b2b45; margin-top: -.011em; }
-        .mi-ball.exp-dizzy .mi-eye::before { transform: rotate(45deg); }
-        .mi-ball.exp-dizzy .mi-eye::after { transform: rotate(-45deg); }
-        .mi-ball.exp-dizzy .mi-mouth { width: .11em; height: .04em; border-bottom: .026em solid #0b2b45; transform: translateX(-50%) rotate(6deg); }
-        .mi-ball.exp-proud .mi-eye { height: .09em; }
-        .mi-ball.exp-proud .mi-brow { opacity: 1; }
-        .mi-ball.exp-proud .mi-brow-l { transform: rotate(-10deg); }
-        .mi-ball.exp-proud .mi-brow-r { transform: rotate(10deg); }
-        .mi-ball.exp-proud .mi-mouth { width: .14em; height: .07em; transform: translateX(-50%) rotate(-5deg); }
-
-        .mi-ball.blink .mi-eye { height: .022em !important; background: #0b2b45 !important; border: none !important; border-radius: 99px !important; }
-        .mi-ball.blink .mi-eye::before, .mi-ball.blink .mi-eye::after { display: none !important; }
-        .mi-ball.talk .mi-mouth {
-            width: .11em !important; height: .11em !important;
-            border: .028em solid #0b2b45 !important;
-            border-top: .028em solid #0b2b45 !important;
-            border-radius: 99px !important;
-            transform: translateX(-50%) !important;
-            background: transparent !important;
-        }
-        .mi-ring {
-            position: absolute;
-            inset: -.08em;
-            border-radius: 50% !important;
-            border: 1px solid rgba(0, 120, 215, .32);
-            animation: miRing 3s ease-out infinite;
-            pointer-events: none;
-        }
-        .dark .mi-ring { border-color: rgba(90, 169, 230, .34); }
-        @keyframes miRing {
-            0% { transform: scale(.9); opacity: .85; }
-            100% { transform: scale(1.32); opacity: 0; }
-        }
-
-        @media (max-width: 768px) {
-            .mi-ball-float {
-                bottom: 18px;
-                right: 18px;
-            }
-            .mi-ball {
-                font-size: 46px;
-            }
-        }
     </style>
 </head>
 <body class="font-inter text-dark antialiased">
@@ -2128,8 +1920,40 @@
                     <div class="flex justify-center gap-2 mt-5" id="carouselDotsContainer"></div>
                 </div>
 
-                <!-- ===== 里程碑（紧凑时间线，圆形节点，卡片光晕） ===== -->
+                <!-- ===== 里程碑 ===== -->
                 <div class="max-w-5xl mx-auto">
+                    <!-- ★ 关注我们卡片（已移动到历史前、最近后） -->
+                    <div class="thanks-section hover-tint mb-8" id="followCard" onmousemove="updateMask(event)">
+                        <h3 class="thanks-title">关注我们</h3>
+                        <p class="text-gray-500 text-xs mb-3">在以下平台找到我们</p>
+                        <div class="flex flex-wrap justify-center gap-4">
+                            <a href="https://www.youtube.com/@feng34937" target="_blank" class="thanks-item" rel="noopener noreferrer">
+                                <i class="fab fa-youtube thanks-icon"></i>
+                                <span class="text-xs">YouTube</span>
+                            </a>
+                            <a href="https://b23.tv/AJWaQ2E" target="_blank" class="thanks-item" rel="noopener noreferrer">
+                                <i class="fab fa-bilibili thanks-icon"></i>
+                                <span class="text-xs">哔哩哔哩</span>
+                            </a>
+                            <a href="https://v.douyin.com/KimtG0-lpDI/" target="_blank" class="thanks-item" rel="noopener noreferrer">
+                                <i class="fab fa-tiktok thanks-icon"></i>
+                                <span class="text-xs">抖音</span>
+                            </a>
+                            <a href="https://x.com/Fengfeng34937" target="_blank" class="thanks-item" rel="noopener noreferrer">
+                                <i class="fab fa-x-twitter thanks-icon"></i>
+                                <span class="text-xs">X</span>
+                            </a>
+                            <a href="https://pd.qq.com/s/d2jq3bm68?b=9" target="_blank" class="thanks-item" rel="noopener noreferrer">
+                                <i class="fab fa-qq thanks-icon"></i>
+                                <span class="text-xs">QQ频道</span>
+                            </a>
+                            <a href="https://www.facebook.com/share/1DPwBiKBci/" target="_blank" class="thanks-item" rel="noopener noreferrer">
+                                <i class="fab fa-facebook thanks-icon"></i>
+                                <span class="text-xs">Facebook</span>
+                            </a>
+                        </div>
+                    </div>
+
                     <div class="text-center mb-8">
                         <div class="milestone-header-badge"><i class="las la-route"></i> Milestones</div>
                         <h3 class="text-2xl md:text-3xl font-bold mt-3">📆 里程碑 · 我们的故事</h3>
@@ -2211,38 +2035,6 @@
 
                     <div class="text-center mt-8">
                         <a href="https://www.kdocs.cn/l/coqzdkzo7y8z" target="_blank" class="btn-more text-sm">更多故事 <i class="las la-arrow-right"></i></a>
-                    </div>
-
-                    <!-- ===== 社交媒体区域 ===== -->
-                    <div class="thanks-section hover-tint mt-8" onmousemove="updateMask(event)">
-                        <h3 class="thanks-title">关注我们</h3>
-                        <p class="text-gray-500 text-xs mb-3">在以下平台找到我们</p>
-                        <div class="flex flex-wrap justify-center gap-4">
-                            <a href="https://www.youtube.com/@feng34937" target="_blank" class="thanks-item" rel="noopener noreferrer">
-                                <i class="fab fa-youtube thanks-icon"></i>
-                                <span class="text-xs">YouTube</span>
-                            </a>
-                            <a href="https://b23.tv/AJWaQ2E" target="_blank" class="thanks-item" rel="noopener noreferrer">
-                                <i class="fab fa-bilibili thanks-icon"></i>
-                                <span class="text-xs">哔哩哔哩</span>
-                            </a>
-                            <a href="https://v.douyin.com/KimtG0-lpDI/" target="_blank" class="thanks-item" rel="noopener noreferrer">
-                                <i class="fab fa-tiktok thanks-icon"></i>
-                                <span class="text-xs">抖音</span>
-                            </a>
-                            <a href="https://x.com/Fengfeng34937" target="_blank" class="thanks-item" rel="noopener noreferrer">
-                                <i class="fab fa-x-twitter thanks-icon"></i>
-                                <span class="text-xs">X</span>
-                            </a>
-                            <a href="https://pd.qq.com/s/d2jq3bm68?b=9" target="_blank" class="thanks-item" rel="noopener noreferrer">
-                                <i class="fab fa-qq thanks-icon"></i>
-                                <span class="text-xs">QQ频道</span>
-                            </a>
-                            <a href="https://www.facebook.com/share/1DPwBiKBci/" target="_blank" class="thanks-item" rel="noopener noreferrer">
-                                <i class="fab fa-facebook thanks-icon"></i>
-                                <span class="text-xs">Facebook</span>
-                            </a>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -2375,18 +2167,18 @@
                     <p class="text-xs text-gray-500 mb-3">在线编写与预览 LaTeX 数学公式，支持多种符号。</p>
                     <button class="btn-primary text-xs" onclick="window.open('https://feng34937.github.io/miyuan/tools/latex_editor', '_blank')">打开编辑器</button>
                 </div>
+                <!-- ★ 米球（AI 类工具） -->
+                <div class="demo-card hover-tint" onmousemove="updateMask(event)">
+                    <i class="las la-robot demo-icon"></i>
+                    <h3 class="text-lg font-bold mb-1">米球</h3>
+                    <p class="text-xs text-gray-500 mb-3">智能对话助手，随时解答你的疑问，灵感一问即得。</p>
+                    <button class="btn-primary text-xs" onclick="window.open('https://feng34937.github.io/miyuan/tools/mi_ball', '_blank')">开始对话</button>
+                </div>
                 <div class="demo-card hover-tint" onmousemove="updateMask(event)">
                     <i class="las la-sitemap demo-icon"></i>
                     <h3 class="text-lg font-bold mb-1">米遇安索引</h3>
                     <p class="text-xs text-gray-500 mb-3">便捷访问米遇安所有工具与服务的索引页。</p>
                     <button class="btn-primary text-xs" onclick="window.open('https://feng34937.github.io/miyuan/tools/index', '_blank')">打开索引</button>
-                </div>
-                <!-- 康荣 -->
-                <div class="demo-card hover-tint" onmousemove="updateMask(event)">
-                    <i class="las la-search demo-icon"></i>
-                    <h3 class="text-lg font-bold mb-1">康荣</h3>
-                    <p class="text-xs text-gray-500 mb-3">简洁高效的搜索引擎，快速检索全网信息。</p>
-                    <button class="btn-primary text-xs" onclick="window.open('https://feng34937.github.io/miyuan/tools/comra', '_blank')">开始搜索</button>
                 </div>
             </div>
         </div>
@@ -2442,13 +2234,13 @@
                 <i class="las la-chalkboard-teacher demo-icon"></i>
                 <h3 class="text-xl font-bold mb-2">米遇安课堂</h3>
                 <p class="text-gray-600 text-sm leading-relaxed mb-3">以知识为舟，以思考为桨，在知识的海洋中启航。每一课，都是一次新的发现。</p>
-                <button class="btn-primary text-sm mt-4" onclick="window.open('https://feng34937.github.io/miyuan/education/lesson', '_blank')">开始学习 →</button>
+                <button class="btn-primary text-sm mt-4" onclick="openFollowModal()">开始学习 →</button>
             </div>
             <div class="demo-card hover-tint mt-5" onmousemove="updateMask(event)">
                 <i class="las la-landmark demo-icon"></i>
                 <h3 class="text-xl font-bold mb-2">米遇安文化</h3>
                 <p class="text-gray-600 text-sm leading-relaxed mb-3">深入文化内涵，探究文明本质。一篇篇溯源，一次次惊奇。</p>
-                <button class="btn-primary text-sm mt-4" onclick="window.open('https://feng34937.github.io/miyuan/education/culture', '_blank')">了解更多 →</button>
+                <button class="btn-primary text-sm mt-4" onclick="openFollowModal()">了解更多 →</button>
             </div>
         </div>
     </div>
@@ -2475,25 +2267,38 @@
         </div>
     </div>
 
-    <!-- ===== 悬浮米球（米球页面同款） ===== -->
-    <a href="https://feng34937.github.io/miyuan/tools/mi_ball" target="_blank" rel="noopener noreferrer" class="mi-ball-float" id="miBall" aria-label="打开米球">
-        <div class="mi-ball" id="miBallCore">
-            <div class="mi-face">
-                <div class="mi-brow mi-brow-l"></div>
-                <div class="mi-brow mi-brow-r"></div>
-                <div class="mi-eye mi-eye-l"></div>
-                <div class="mi-eye mi-eye-r"></div>
-                <div class="mi-mouth"></div>
-                <div class="mi-blush mi-blush-l"></div>
-                <div class="mi-blush mi-blush-r"></div>
-                <div class="mi-tear"></div>
-                <div class="mi-shades"></div>
-            </div>
-            <div class="mi-ring"></div>
-        </div>
-    </a>
-
     <script>
+        // ===== 当前打开的分区 =====
+        var currentSectionId = null;
+
+        // ===== 鼠标跟随光晕（通用卡片） =====
+        function updateMask(e) {
+            const el = e.currentTarget;
+            const rect = el.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            const x = ((e.clientX - rect.left) / rect.width) * 100;
+            const y = ((e.clientY - rect.top) / rect.height) * 100;
+            el.style.setProperty('--x', x + '%');
+            el.style.setProperty('--y', y + '%');
+        }
+
+        // ===== Hero 区域光晕跟随 =====
+        function updateHeroMask(e) {
+            const el = e.currentTarget;
+            const rect = el.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            const x = ((e.clientX - rect.left) / rect.width) * 100;
+            const y = ((e.clientY - rect.top) / rect.height) * 100;
+            el.style.setProperty('--hero-x', x + '%');
+            el.style.setProperty('--hero-y', y + '%');
+        }
+
+        function resetHeroMask(e) {
+            const el = e.currentTarget;
+            el.style.setProperty('--hero-x', '50%');
+            el.style.setProperty('--hero-y', '50%');
+        }
+
         // ===== 标题轮播 =====
         const slogans = [
             { main: '欢迎来到', sub: '米遇安' },
@@ -2571,7 +2376,8 @@
 
         function closeSidebar() { sidebar.classList.remove('active');
             overlay.classList.remove('active');
-            document.body.style.overflow = ''; }
+            // 若当前正打开某个分区页面，则保持背景锁定
+            if (!document.querySelector('.section-page.active')) document.body.style.overflow = ''; }
         if (menuBtn) menuBtn.addEventListener('click', openSidebar);
         if (closeSidebarBtn) closeSidebarBtn.addEventListener('click', closeSidebar);
         if (overlay) overlay.addEventListener('click', closeSidebar);
@@ -2623,178 +2429,159 @@
         let adAutoPlayInterval;
 
         function updateAdCarousel() {
-            if (!adTrack) return;
-            adTrack.style.transform = `translateX(-${adCurrentSlide * 100}%)`;
-            adDots.forEach((dot, index) => {
-                dot.classList.toggle('active', index === adCurrentSlide);
-            });
+            if (adTrack) adTrack.style.transform = `translateX(-${adCurrentSlide * 100}%)`;
+            adDots.forEach((d, i) => d.classList.toggle('active', i === adCurrentSlide));
         }
 
-        function goToAdSlide(index) {
-            if (index >= 0 && index < adTotalSlides && index !== adCurrentSlide) {
-                adCurrentSlide = index;
+        window.goToAdSlide = function (i) {
+            if (i >= 0 && i < adTotalSlides) {
+                adCurrentSlide = i;
                 updateAdCarousel();
                 resetAdAutoPlay();
             }
+        };
+
+        function nextAdSlide() { adCurrentSlide = (adCurrentSlide + 1) % adTotalSlides; updateAdCarousel(); }
+        function prevAdSlide() { adCurrentSlide = (adCurrentSlide - 1 + adTotalSlides) % adTotalSlides; updateAdCarousel(); }
+        function startAdAutoPlay() { adAutoPlayInterval = setInterval(nextAdSlide, 6000); }
+        function resetAdAutoPlay() { clearInterval(adAutoPlayInterval); startAdAutoPlay(); }
+
+        document.getElementById('adPrevBtn')?.addEventListener('click', () => { prevAdSlide(); resetAdAutoPlay(); });
+        document.getElementById('adNextBtn')?.addEventListener('click', () => { nextAdSlide(); resetAdAutoPlay(); });
+        adDots.forEach((dot, i) => dot.addEventListener('click', () => { goToAdSlide(i); }));
+        const adWrapper = document.querySelector('.ad-carousel-wrapper');
+        if (adWrapper) {
+            adWrapper.addEventListener('mouseenter', () => clearInterval(adAutoPlayInterval));
+            adWrapper.addEventListener('mouseleave', startAdAutoPlay);
         }
-
-        function nextAdSlide() {
-            adCurrentSlide = (adCurrentSlide + 1) % adTotalSlides;
-            updateAdCarousel();
-        }
-
-        function prevAdSlide() {
-            adCurrentSlide = (adCurrentSlide - 1 + adTotalSlides) % adTotalSlides;
-            updateAdCarousel();
-        }
-
-        function startAdAutoPlay() {
-            if (adAutoPlayInterval) clearInterval(adAutoPlayInterval);
-            adAutoPlayInterval = setInterval(nextAdSlide, 4000);
-        }
-
-        function resetAdAutoPlay() {
-            if (adAutoPlayInterval) {
-                clearInterval(adAutoPlayInterval);
-                startAdAutoPlay();
-            }
-        }
-
-        document.getElementById('adPrevBtn')?.addEventListener('click', () => { prevAdSlide();
-            resetAdAutoPlay(); });
-        document.getElementById('adNextBtn')?.addEventListener('click', () => { nextAdSlide();
-            resetAdAutoPlay(); });
-
-        adDots.forEach((dot) => {
-            dot.addEventListener('click', function() {
-                const index = parseInt(this.dataset.index);
-                goToAdSlide(index);
-            });
-        });
-
-        const adContainer = document.querySelector('.ad-carousel-wrapper');
-        if (adContainer) {
-            adContainer.addEventListener('mouseenter', () => {
-                if (adAutoPlayInterval) clearInterval(adAutoPlayInterval);
-            });
-            adContainer.addEventListener('mouseleave', startAdAutoPlay);
-        }
-
         updateAdCarousel();
         startAdAutoPlay();
 
-        // ===== 其他功能 =====
-        let openStates = { warfareList: false, chessList: false };
-        window.toggleGameList = function(listId) {
-            const listElement = document.getElementById(listId);
-            const arrowElement = document.getElementById(listId.replace('List', 'Arrow'));
-            if (!listElement || !arrowElement) return;
-            openStates[listId] = !openStates[listId];
-            if (openStates[listId]) { listElement.classList.add('active');
-                arrowElement.style.transform = 'rotate(180deg)'; } else { listElement.classList.remove('active');
-                arrowElement.style.transform = 'rotate(0deg)'; }
-        };
+        // ===== 分区页面（全屏滑入 / 返回） =====
+        function openSection(id) {
+            const target = document.getElementById(id + 'Section');
+            if (!target) return;
+            document.querySelectorAll('.section-page').forEach(sec => sec.classList.remove('active'));
+            target.classList.add('active');
+            target.scrollTop = 0;
+            currentSectionId = id;
+            document.getElementById('pageOverlay')?.classList.add('active');
+            const backBox = document.getElementById('navBackButtonContainer');
+            if (backBox) backBox.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
 
-        function updateMask(ev) { let el = ev.currentTarget,
-                rect = el.getBoundingClientRect(),
-                x = (ev.clientX - rect.left) / rect.width,
-                y = (ev.clientY - rect.top) / rect.height;
-            x = Math.min(1, Math.max(0, x));
-            y = Math.min(1, Math.max(0, y));
-            el.style.setProperty('--x', x * 100 + '%');
-            el.style.setProperty('--y', y * 100 + '%'); }
-
-        function updateHeroMask(ev) { let hero = ev.currentTarget,
-                rect = hero.getBoundingClientRect(),
-                x = (ev.clientX - rect.left) / rect.width,
-                y = (ev.clientY - rect.top) / rect.height;
-            hero.style.setProperty('--hero-x', Math.min(1, Math.max(0, x)) * 100 + '%');
-            hero.style.setProperty('--hero-y', Math.min(1, Math.max(0, y)) * 100 + '%'); }
-
-        function resetHeroMask(ev) { let hero = ev.currentTarget;
-            hero.style.setProperty('--hero-x', '50%');
-            hero.style.setProperty('--hero-y', '50%'); }
-        window.updateMask = updateMask;
-        window.updateHeroMask = updateHeroMask;
-        window.resetHeroMask = resetHeroMask;
-
-        let currentOpenSection = null;
-
-        function openSection(s) { let el = document.getElementById(s + 'Section'),
-                overlay = document.getElementById('pageOverlay'),
-                back = document.getElementById('navBackButtonContainer'); if (el) { currentOpenSection = s; if (back) back
-                    .style.display = 'block';
-                el.classList.add('active');
-                overlay.classList.add('active');
-                document.body.style.overflow = 'hidden'; } }
-
-        function closeSection(s) { let el = document.getElementById(s + 'Section'),
-                overlay = document.getElementById('pageOverlay'),
-                back = document.getElementById('navBackButtonContainer'); if (el) { if (back) back.style.display = 'none';
-                el.classList.remove('active');
-                overlay.classList.remove('active');
-                currentOpenSection = null;
-                document.body.style.overflow = ''; } }
-
-        function closeCurrentSection() { if (currentOpenSection) closeSection(currentOpenSection); }
-
-        function closeAllSections() { if (currentOpenSection) closeSection(currentOpenSection); }
-        window.openSection = openSection;
-        window.closeCurrentSection = closeCurrentSection;
-        window.closeAllSections = closeAllSections;
-
-        const animateElements = document.querySelectorAll('.animate-on-scroll');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
-        }, { threshold: 0.1 });
-        animateElements.forEach(el => observer.observe(el));
-
-        function closeModal(e) {
-            if (e && e.target !== document.getElementById('legalModal') && !e.target.classList?.contains('modal-close') && !e
-                .target.closest?.('.modal-footer button')) {
-                if (e.target === document.getElementById('legalModal')) {
-                    document.getElementById('legalModal').classList.remove('active');
-                    document.body.style.overflow = '';
-                }
-                return;
+        function closeCurrentSection() {
+            if (currentSectionId) {
+                document.getElementById(currentSectionId + 'Section')?.classList.remove('active');
             }
-            document.getElementById('legalModal').classList.remove('active');
+            currentSectionId = null;
+            document.getElementById('pageOverlay')?.classList.remove('active');
+            const backBox = document.getElementById('navBackButtonContainer');
+            if (backBox) backBox.style.display = 'none';
             document.body.style.overflow = '';
         }
-        window.closeModal = closeModal;
 
-        // ===== 悬浮米球：表情轮换 + 眨眼 =====
-        const miBallCore = document.getElementById('miBallCore');
-        const MI_EXPRESSIONS = ['smile', 'happy', 'laugh', 'surprised', 'wink', 'sleepy', 'sly', 'sad', 'angry', 'love',
-            'cool', 'confused', 'shy', 'thinking', 'cry', 'dizzy', 'proud'
-        ];
-        let miExpIndex = 0;
-
-        function applyMiExpression(key) {
-            MI_EXPRESSIONS.forEach(k => miBallCore.classList.remove('exp-' + k));
-            if (key !== 'smile') miBallCore.classList.add('exp-' + key);
+        function closeAllSections() {
+            document.querySelectorAll('.section-page').forEach(sec => sec.classList.remove('active'));
+            currentSectionId = null;
+            document.getElementById('pageOverlay')?.classList.remove('active');
+            const backBox = document.getElementById('navBackButtonContainer');
+            if (backBox) backBox.style.display = 'none';
+            document.body.style.overflow = '';
         }
 
-        function randomMiExpression() {
-            miExpIndex = Math.floor(Math.random() * MI_EXPRESSIONS.length);
-            applyMiExpression(MI_EXPRESSIONS[miExpIndex]);
+        // ===== 游戏列表折叠 =====
+        function toggleGameList(id) {
+            const list = document.getElementById(id);
+            if (!list) return;
+            const willOpen = !list.classList.contains('active');
+            // 同时只展开一个列表
+            document.querySelectorAll('.game-list.active').forEach(l => {
+                if (l !== list) {
+                    l.classList.remove('active');
+                    const otherArrow = document.getElementById(l.id.replace('List', 'Arrow'));
+                    if (otherArrow) otherArrow.style.transform = '';
+                }
+            });
+            list.classList.toggle('active', willOpen);
+            const arrow = document.getElementById(id.replace('List', 'Arrow'));
+            if (arrow) arrow.style.transform = willOpen ? 'rotate(180deg)' : '';
         }
 
-        // 初始为微笑
-        applyMiExpression('smile');
+        // ===== 模态框 =====
+        function openModal(title, bodyHtml) {
+            const modal = document.getElementById('legalModal');
+            if (!modal) return;
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalBody').innerHTML = bodyHtml;
+            modal.classList.add('active');
+        }
 
-        // 每 6 秒随机切换表情（不打断跳转）
-        setInterval(() => {
-            if (Math.random() < 0.55) randomMiExpression();
-        }, 6000);
+        // ★ 教育分区点击后弹出的「关注我们」窗口
+        function openFollowModal() {
+            openModal('关注我们', `
+                <p class="text-gray-500 text-xs mb-3" style="text-align:center;">在以下平台找到我们</p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="https://www.youtube.com/@feng34937" target="_blank" class="thanks-item" rel="noopener noreferrer">
+                        <i class="fab fa-youtube thanks-icon"></i>
+                        <span class="text-xs">YouTube</span>
+                    </a>
+                    <a href="https://b23.tv/AJWaQ2E" target="_blank" class="thanks-item" rel="noopener noreferrer">
+                        <i class="fab fa-bilibili thanks-icon"></i>
+                        <span class="text-xs">哔哩哔哩</span>
+                    </a>
+                    <a href="https://v.douyin.com/KimtG0-lpDI/" target="_blank" class="thanks-item" rel="noopener noreferrer">
+                        <i class="fab fa-tiktok thanks-icon"></i>
+                        <span class="text-xs">抖音</span>
+                    </a>
+                    <a href="https://x.com/Fengfeng34937" target="_blank" class="thanks-item" rel="noopener noreferrer">
+                        <i class="fab fa-x-twitter thanks-icon"></i>
+                        <span class="text-xs">X</span>
+                    </a>
+                    <a href="https://pd.qq.com/s/d2jq3bm68?b=9" target="_blank" class="thanks-item" rel="noopener noreferrer">
+                        <i class="fab fa-qq thanks-icon"></i>
+                        <span class="text-xs">QQ频道</span>
+                    </a>
+                    <a href="https://www.facebook.com/share/1DPwBiKBci/" target="_blank" class="thanks-item" rel="noopener noreferrer">
+                        <i class="fab fa-facebook thanks-icon"></i>
+                        <span class="text-xs">Facebook</span>
+                    </a>
+                </div>
+            `);
+        }
 
-        // 每 3.5 秒随机眨眼
-        setInterval(() => {
-            if (Math.random() < 0.7) {
-                miBallCore.classList.add('blink');
-                setTimeout(() => miBallCore.classList.remove('blink'), 150);
+        function closeModal(e) {
+            if (e && e.target && e.target !== e.currentTarget) return;
+            document.getElementById('legalModal')?.classList.remove('active');
+        }
+
+        // ===== ESC 键关闭 =====
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape') return;
+            if (document.getElementById('legalModal')?.classList.contains('active')) {
+                closeModal();
+            } else if (currentSectionId) {
+                closeCurrentSection();
+            } else if (sidebar?.classList.contains('active')) {
+                closeSidebar();
             }
-        }, 3500);
+        });
+
+        // ===== 滚动渐入动画 =====
+        if ('IntersectionObserver' in window) {
+            const scrollObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        scrollObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+            document.querySelectorAll('.animate-on-scroll').forEach(el => scrollObserver.observe(el));
+        } else {
+            document.querySelectorAll('.animate-on-scroll').forEach(el => el.classList.add('visible'));
+        }
     </script>
 </body>
 </html>
